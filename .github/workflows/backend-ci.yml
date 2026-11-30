@@ -1,0 +1,20 @@
+name: Backend CI
+on:
+  push:
+    paths: ['backend/**']
+  pull_request:
+    paths: ['backend/**']
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore backend/EventSphere.Api/EventSphere.Api.csproj
+      - name: Build
+        run: dotnet build backend/EventSphere.Api/EventSphere.Api.csproj --configuration Release --no-restore
+      - name: Test
+        run: dotnet test backend/EventSphere.Tests/EventSphere.Tests.csproj --configuration Release

@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.angular/
+.vscode/
+.env
+*.user
+*.suo
+appsettings.Development.json
+
+**/appsettings.json
