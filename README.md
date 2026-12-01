@@ -91,3 +91,15 @@ Two workflows are included: backend restore/build/test and frontend npm build. T
 - Booking logic uses a serializable database transaction and a unique `(EventId, UserId)` index to guard duplicate registrations. If a participant books again after cancelling, the existing historical booking row is reactivated so the unique key remains valid.
 - Email notifications, password reset delivery and calendar integration are extension points; the supplied baseline does not send external email.
 - This is a capstone starter implementation. Run the build/tests locally, generate and commit migrations, test with concurrent requests, and review security/configuration before deployment.
+
+
+## Added account, attendance and notification workflows
+
+- Account page: update display name, change password, and view/read in-app notifications.
+- Password recovery: request a single-use, 30-minute reset token. In Development, the API returns the token for local testing; when SMTP is configured, it also emails the token. Production must use SMTP credentials from environment variables or a secret store.
+- Attendance: Super Admins and the event's Organiser can mark confirmed bookings as attended after the event end time.
+- Notifications: booking confirmation, cancellation, waitlist promotion, and upcoming-event reminders are stored in the user's notification inbox.
+- SMTP: configure `Smtp:Host`, `Smtp:Port`, `Smtp:Username`, `Smtp:Password`, `Smtp:From`, and `Smtp:EnableSsl` using environment variables or deployment secrets. Do not commit real SMTP credentials.
+- Database: the new migration `20261130120000_AddAttendanceNotificationsAndPasswordFields` is applied by the existing startup migration call. Back up the database before running updated code against existing data.
+
+The frontend API URL remains configured in `frontend/src/app/core/models.ts` for local development.

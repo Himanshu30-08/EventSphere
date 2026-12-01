@@ -5,8 +5,12 @@
 .angular/
 .vscode/
 .env
+.env.*
+!.env.example
 *.user
 *.suo
 appsettings.Development.json
 
 **/appsettings.json
+
+**/.angular/

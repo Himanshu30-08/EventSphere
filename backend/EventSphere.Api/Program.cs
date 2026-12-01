@@ -41,6 +41,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<ReportService>();
+builder.Services.AddScoped<EmailService>();
+builder.Services.AddHostedService<EventReminderService>();
 
 // JWT configuration
 var jwtKey = builder.Configuration["Jwt:Key"]

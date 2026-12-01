@@ -13,10 +13,18 @@ public class AppDbContext(
     public DbSet<Event> Events => Set<Event>();
 
     public DbSet<Booking> Bookings => Set<Booking>();
+    public DbSet<Notification> Notifications => Set<Notification>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
+
+        b.Entity<Notification>().Property(x => x.Message).HasMaxLength(500);
+        b.Entity<Notification>().Property(x => x.Type).HasMaxLength(50);
+
+        b.Entity<Notification>()
+            .HasOne(x => x.User).WithMany(x => x.Notifications)
+            .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
 
         b.Entity<AppUser>()
             .HasIndex(x => x.Email)
